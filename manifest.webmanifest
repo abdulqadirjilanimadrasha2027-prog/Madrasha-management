@@ -1,0 +1,14 @@
+{
+  "name": "আব্দুল কাদির জিলানী নুরানি ও কওমি মাদ্রাসা",
+  "short_name": "জিলানী মাদ্রাসা",
+  "lang": "bn",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04261f",
+  "theme_color": "#04261f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
