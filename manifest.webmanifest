@@ -1,14 +1,25 @@
 {
-  "name": "আব্দুল কাদির জিলানী নুরানি ও কওমি মাদ্রাসা",
-  "short_name": "জিলানী মাদ্রাসা",
-  "lang": "bn",
+  "id": "./index.html",
+  "name": "মাদরাসা ব্যবস্থাপনা — আব্দুল কাদির জিলানী",
+  "short_name": "মাদরাসা ব্যবস্থাপনা",
   "start_url": "./index.html",
-  "scope": "./",
+  "scope": "./index.html",
+  "lang": "bn",
   "display": "standalone",
-  "background_color": "#06294a",
-  "theme_color": "#06294a",
+  "background_color": "#04261f",
+  "theme_color": "#04261f",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }

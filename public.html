@@ -9,6 +9,8 @@
 <meta property="og:title" content="আব্দুল কাদির জিলানী নুরানি ও কওমি মাদ্রাসা">
 <meta property="og:description" content="আব্দুল কাদির জিলানী নুরানি ও কওমি মাদ্রাসা — ফলাফল দেখুন">
 <link rel="manifest" href="manifest-public.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="জিলানী মাদ্রাসা">
+
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -602,8 +604,7 @@ const R={
    return `<div class="row" style="align-items:flex-start"><div><b>${esc(n)}</b> <small style="color:var(--muted)">${l.d===todayS()?'আজ':fmtD(l.d)}</small>${a.length?`<br><small style="color:#e5483d">অনুপস্থিত: ${a.map(i=>esc(nmap[i])).join('، ')}</small>`:''}${lv.length?`<br><small style="color:#d98a1c">ছুটি: ${lv.map(i=>esc(nmap[i])).join('، ')}</small>`:''}</div><span class="tag">${bn(p)}/${bn(all)} উপস্থিত</span></div>`}).join('');
   return hd('ছাত্র হাজিরা','জামাত অনুযায়ী ছাত্রীদের দৈনিক ও মাসিক হাজিরা।')+(err?`<div class="warn">${esc(err)}</div>`:'')+card(cards,'📋 সর্বশেষ হাজিরা (জামাত অনুযায়ী)')+card(`<div class="formgrid"><div class="field"><label>জামাত</label><select id="at_c" onchange="attView()">${nm.map(n=>`<option>${esc(n)}</option>`).join('')}</select></div><div class="field"><label>মাস</label><input type="month" id="at_m" value="${mo}" onchange="attView()"></div></div><div id="at_o" style="margin-top:14px">${attTable(nm[0],mo)}</div>`,'🗓 মাসিক হাজিরা')
  },
- async apply(){const cl=await dbList('class',1),f=T.admission.f.map(x=>x[0]==='cls'&&cl.length?['cls',x[1],'sel:'+cl.map(c=>c.data.name).join(',')]:x);return hd('অনলাইন ভর্তি আবেদন','ফরম পূরণ করে আবেদন জমা দিন।')+card(`<p style="font-size:13px;white-space:pre-line;margin:0">${esc(ST.admissionInfo)}</p>`,'ভর্তি তথ্য')+card(form(f,{})+`<p><button class="primary" onclick="sendApply()">আবেদন জমা দিন</button> <span class="msg" id="ap_m"></span></p>`,'আবেদন ফরম')},
- async admin(){
+ async apply(){try{AFCL=await dbList('class',1)}catch(e){AFCL=[]}return hd('অনলাইন ভর্তি আবেদন','ফরম পূরণ করে ছবিসহ আবেদন জমা দিন।')+(ST.admissionInfo?card(`<p style="font-size:13px;white-space:pre-line;margin:0">${esc(ST.admissionInfo)}</p>`,'ভর্তি তথ্য'):'')+card(form(afFields(),AFV)+`<p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="primary" onclick="afSubmit()">📨 আবেদন জমা দিন</button><button class="secondary" onclick="admFormPrev()">👁 ফরম দেখুন</button><button class="secondary" onclick="admFormDown()">⬇ PDF</button><button class="secondary" onclick="admFormShow()">🖨 প্রিন্ট</button><span class="msg" id="af_m"></span></p><p style="font-size:12.5px;margin:4px 0 0;opacity:.8">ঘরগুলো পূরণ করে <b>আবেদন জমা দিন</b> চাপুন। চাইলে আগে <b>ফরম দেখুন</b> চেপে মাদরাসার ছাপার ফরমে আপনার তথ্য দেখে নিতে পারেন।</p>`,'আবেদন ফরম')+'<div id="af_pv"></div>'}, async admin(){
   if(OFF)return hd('⚠️ কোনো একটা সমস্যা হয়েছে','একটু পরে আবার চেষ্টা করুন।');
   if(CLOUD&&!live())return hd('অ্যাডমিন লগইন','শুধু অনুমোদিত প্রশাসকের জন্য।')+card(`<div class="formgrid"><div class="field"><label>পাসওয়ার্ড</label><input id="lg_p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></div></div><p><button class="primary" onclick="login()">লগইন</button> <span class="msg" id="lg_m"></span></p>`);
   return hd('অ্যাডমিন প্যানেল','সব তথ্য এখান থেকে যোগ, সম্পাদনা ও মুছুন।')+(CLOUD?`<p style="text-align:right;margin:0 0 8px"><button class="secondary" onclick="logout()">লগআউট</button></p>${loc().length&&!localStorage.bs_moved?`<div class="warn">এই ডিভাইসে আগের ${bn(loc().length)}টি তথ্য আছে। <button class="secondary" onclick="moveLocal(this)">ড্রাইভে পাঠান</button> <span class="msg" id="mv_m"></span></div>`:''}`:`<div class="warn">⚠️ ডাটাবেজ এখনো যুক্ত করা হয়নি, তাই এখানে যোগ করা তথ্য শুধু এই ডিভাইসে থাকবে—অন্যরা দেখতে পাবে না। ব্রাউজারের ডেটা মুছলে তথ্যও মুছে যাবে।</div>`)+`<div id="abar"></div><div id="adm"></div>`;
@@ -623,10 +624,105 @@ function pick(el,k){const f=el.files[0];if(!f)return;if(!f.type.startsWith('imag
  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=k==='logo'?320:360,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);IM[k]=k==='logo'?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.72);const p=$('#pv_'+k);p.src=IM[k];p.style.display='block'};im.src=r.result};r.readAsDataURL(f)}
 let BUSY=false;
 async function once(fn){if(BUSY)return;BUSY=true;try{await fn()}finally{BUSY=false}}
-const sendApply=()=>once(async()=>{
- const m=t=>$('#ap_m').textContent=t,d=collect(T.admission.f);if(!d.name||!d.phone)return m('শিক্ষার্থীর নাম ও মোবাইল নম্বর দিন।');
- m('জমা হচ্ছে…');try{await dbSave('admission',d);$('#view').innerHTML=hd('জাজাকাল্লাহু খাইরান','আপনার আবেদন জমা হয়েছে।')+card('মাদরাসা কর্তৃপক্ষ দেওয়া মোবাইল নম্বরে যোগাযোগ করবেন।')}catch(e){m('জমা হয়নি: '+e.message)}
+
+/* ===== অনলাইন ভর্তি আবেদন: মাদরাসার ছাপার ফরম হুবহু, পূরণ, ছবি, জমা, PDF/প্রিন্ট ===== */
+const ADMLOGO=DEFLOGO;
+const admFN=n=>'ভর্তি-ফরম-'+String(n||ST.shortName||'মাদরাসা').replace(/[\\/:*?"<>|]+/g,'-')+'.pdf';
+async function admFormPages(v=getAF()){
+ await Promise.race([Promise.all([...[400,700].map(wt=>document.fonts.load(`${wt} 24px 'Tiro Bangla'`,'বাংলা')),document.fonts.load("26px 'Amiri Quran'",'بسم')]).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
+ const logo=await loadImg(ADMLOGO),phI=await loadImg(v.photo),W=1240,H=1754,K=1.6,S=W/612;
+ const cv=document.createElement('canvas');cv.width=W*K;cv.height=H*K;const c=cv.getContext('2d');c.scale(K,K);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.scale(S,S);
+ const GR='#9bbb59',SANS="Calibri,'Segoe UI',Arial,sans-serif",ARB="'Amiri Quran','Amiri','Traditional Arabic',serif";
+ const fnt=(sz,wt,fam)=>c.font=`${wt} ${sz}px ${fam}`;
+ /* লেখা: দেওয়া প্রস্থে বসে (মূল ফরমের মাপ অনুযায়ী) */
+ const fit=(t,x,cy,w,o={})=>{const wt=o.wt||400,fam=o.fam||FONT,al=o.al||'left';fnt(100,wt,fam);const mw=c.measureText(o.ref||t).width||1,sz=Math.min(o.cap||13,100*w/mw);fnt(sz,wt,fam);c.fillStyle=o.col||'#000';c.textBaseline='middle';c.direction=o.dir||'ltr';c.textAlign=al==='center'?'center':al==='right'?'right':'left';c.fillText(t,al==='center'?x+w/2:al==='right'?x+w:x,cy);c.direction='ltr'};
+ const put=(t,x,cy,w)=>{t=bn(String(t||'').trim());if(!t)return;fnt(100,400,FONT);const mw=c.measureText(t).width||1,sz=Math.min(12.5,100*w/mw);fnt(sz,400,FONT);c.fillStyle='#000';c.textBaseline='middle';c.textAlign='left';c.fillText(t,x,cy)};
+ const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ const dots=(x1,x2,y)=>{c.fillStyle='#000';for(let x=x1;x<=x2;x+=3.2){c.beginPath();c.arc(x,y,.55,0,7);c.fill()}};
+ /* হেডার */
+ c.fillStyle=GR;c.beginPath();c.moveTo(-10,-10);c.lineTo(622,-10);c.lineTo(622,121.5);c.lineTo(30.5,121.5);c.arcTo(2.5,121.5,2.5,93.5,28);c.lineTo(2.5,-10);c.closePath();c.fill();
+ c.strokeStyle='#fff';c.lineWidth=2.6;c.beginPath();c.moveTo(622,117.2);c.lineTo(30,117.2);c.arcTo(7.3,117.2,7.3,94,23);c.lineTo(7.3,-10);c.stroke();
+ /* ছবির ঘর */
+ c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=8;c.shadowOffsetX=2;c.shadowOffsetY=3;const pg=c.createLinearGradient(0,9.5,0,117);pg.addColorStop(0,'#fdfdfd');pg.addColorStop(1,'#d8e4be');c.fillStyle=pg;c.fillRect(491,9.5,81,107.5);c.restore();
+ c.strokeStyle='#f6f8f0';c.lineWidth=1.4;c.strokeRect(491,9.5,81,107.5);
+ if(phI){const r=Math.max(81/phI.width,107.5/phI.height),sw=81/r,sh=107.5/r;c.save();c.beginPath();c.rect(491,9.5,81,107.5);c.clip();c.drawImage(phI,(phI.width-sw)/2,(phI.height-sh)/2,sw,sh,491,9.5,81,107.5);c.restore();c.strokeStyle='#f6f8f0';c.lineWidth=1.4;c.strokeRect(491,9.5,81,107.5)}else fit('ছবি',531,56,12,{wt:700,col:'#ff0000',cap:11,al:'center'});
+ /* লোগো */
+ if(logo)c.drawImage(logo,22,10,118,98);
+ /* হেডারের লেখা */
+ fit('বিসমিহী” তা\'আলা',269,27.5,73,{cap:13});
+ fit('আব্দুল কাদির জিলানী কওমী মাদ্রাসা',164,52,283,{wt:700,col:'#ff0000',cap:28});
+ fit('Abdul  qadir  Jilan  Kowmi  Madrasha',157,78,146,{col:'#00b050',fam:SANS,cap:12});
+ fit('عبــد القــادر الجيــــــلاني القــــــومي مدرســة',306,78,149,{fam:ARB,dir:'rtl',al:'right',cap:13});
+ fit('স্থাপিত। ১৯৯৪ইং',278,93.5,62);
+ fit('জালিয়ারপাড়, ডেফুলিবাড়ী, জামালপুর',232,110.5,148);
+ fit('ফরম নং।',59.4,128,37);put(v.formno,100,128,60);
+ /* ভর্তি আবেদন ফরম বোতাম */
+ c.save();c.fillStyle='#5f7e2e';rr(255,143.5,96,26,5);c.fill();
+ const bg=c.createLinearGradient(0,141,0,167);bg.addColorStop(0,'#bad47c');bg.addColorStop(1,'#86a84a');c.fillStyle=bg;rr(255,141,96,25,5);c.fill();c.strokeStyle='#a9c870';c.lineWidth=1.2;c.stroke();c.restore();
+ fit('ভর্তি আবেদন ফরম',268,154,75,{wt:700,cap:12.5});
+ fit('নূরানী ও কিন্ডার গার্টেন বিভাগ',253,181.5,111);
+ /* ভূমিকা */
+ fit('মোহতারাম মোহতামীম সাহেব,',59.4,207.5,121);
+ {const bl='আমি আপনার মাদ্রাসায় ---------বিভাগে---------- শ্রেণিতে ভর্তি হতে ইচ্ছুক, সে লক্ষ্যে আমি মাদ্রাসার সকল নিয়ম-কানুন',d=bn(String(v.dept||'').trim()),k=bn(String(v.cls||'').trim());fit((d||k)?`আমি আপনার মাদ্রাসায় ${d||'---------'}বিভাগে${k||'----------'} শ্রেণিতে ভর্তি হতে ইচ্ছুক, সে লক্ষ্যে আমি মাদ্রাসার সকল নিয়ম-কানুন`:bl,59.4,224.5,480.5,{ref:bl})}
+ fit('মেনে চলার অঙ্গীকার করে ভর্তির আবেদন করছি। অনুগ্রহপূর্বক আমাকে ভর্তির অনুমতি দানে বাধিত করবেন।',59.4,241.5,423.5);
+ /* তথ্যাবলী */
+ c.save();c.fillStyle='#b4c18f';c.beginPath();c.ellipse(312.5,291,48,21.5,0,0,7);c.fill();c.fillStyle='#f4f6ee';c.beginPath();c.ellipse(310,288,49,22.5,0,0,7);c.fill();
+ const og=c.createLinearGradient(0,267.5,0,308.5);og.addColorStop(0,'#a8c466');og.addColorStop(1,'#98b852');c.fillStyle=og;c.beginPath();c.ellipse(310,288,46.5,20.5,0,0,7);c.fill();c.restore();
+ fit('তথ্যাবলী',279,289.5,53,{cap:19});
+ /* তথ্যের ঘর: নাম, ঠিকানা ইত্যাদি */
+ const F=[
+  [313.5,316.8,[['ছাত্র/ছাত্রীর নাম:',59.4,62.6]],[[124,528.8,'name']]],
+  [332.5,334.9,[['পিতার নাম:',59.4,45.4]],[[107,528.5,'father']]],
+  [351.5,353.7,[['মাতার নাম:',59.4,44.6]],[[107,528.8,'mother']]],
+  [369.5,372.1,[['বয়স:',59.4,21],['জন্মতারিখ:',252.4,41.7]],[[82,250,'age'],[296,530.3,'dob']]],
+  [388.5,390.9,[['বর্তমান ঠিকানা:',59.4,59.4],['গ্রাম:',134.6,18.4],['ডাকঘর:',312.1,31]],[[155,310,'village'],[345,526.3,'post']]],
+  [407.5,409.7,[['উপজেলা:',59.4,37.1],['জেলা:',309.2,22.4]],[[98,307,'upazila'],[333,528.5,'district']]],
+  [425.5,428.4,[['মোবাইল নং:',60.5,48.6]],[[111,313.2,'mobile']]],
+  [444.5,448.5,[['পূর্বে যে মাদ্রাসা/ স্কুলে অধ্যায়ন করেছিল:',60.1,157.7]],[[219.5,524.2,'prev']]]
+ ];
+ F.forEach(([cy,dy,lb,dt])=>{lb.forEach(([t,x,w])=>fit(t,x,cy,w));dt.forEach(([a,b,k])=>{dots(a,b,dy);put(v[k],a+2,cy,b-a-4)})});
+ fit('অঙ্গীকার নামা:',276.5,461.5,56);
+ /* অঙ্গীকার */
+ [['১। আমি আল্লাহর নামে অঙ্গীকার করিতেছি যে, আমি অত্র দ্বীনি প্রতিষ্ঠানের প্রচলিত আইন-কানুন মেনে চলিব। কখনও ইহার',488.5,480],
+  ['বিরুদ্ধাচারণ করবো না। এবং শিক্ষা প্রতিষ্ঠানের ক্ষতি হতে পারে এমন কোন কাজ করবো না। অনুরূপ কোন আইন ভঙ্গ করিলে',505.5,491],
+  ['মাদ্রাসার কর্তৃপক্ষ আমার বিরুদ্ধে যথাযোগ্য শাস্তির ব্যবস্থা গ্রহণ করিতে পারবে।',522.5,306],
+  ['২। আমি ইসলামী শরিয়া মোতাবেক চলিবো।',539.5,174],
+  ['৩। অনুমতি ব্যতীত কাহারও কারো জিনিস ব্যবহার করবো না। এবং ঝগড়া-বিবাদে লিপ্ত হবো না।',556.5,381],
+  ['অতএব, আমার আবেদন পত্রটি গ্রহন করে আমাকে ভর্তির অনুমতি প্রদানে আপনার সুমর্জি হয়',573.5,363],
+  ['সংযুক্তি:',600.5,30],
+  ['১। জন্ম নিবন্ধনের ফটোকপি ১ কপি',617.5,139],
+  ['২। পাসপোর্ট সাইজের ছবি ২ কপি',634.5,134],
+  ['৩। বিবিধ',651.5,39]].forEach(([t,cy,w])=>fit(t,59.4,cy,w));
+ /* স্বাক্ষর */
+ fit('আবেদনকারীর স্বাক্ষর',59.4,704.5,83);fit('অভিভাবকের স্বাক্ষর',262.4,704.5,77);fit('মুহতামিমের স্বাক্ষর',465.1,704.5,73.5);
+ return[cv]
+}
+const AF=[['dept','বিভাগ (যেমন: নূরানী)'],['cls','শ্রেণি / জামাত'],['name','ছাত্র/ছাত্রীর নাম'],['father','পিতার নাম'],['mother','মাতার নাম'],['age','বয়স'],['dob','জন্মতারিখ'],['village','গ্রাম'],['post','ডাকঘর'],['upazila','উপজেলা'],['district','জেলা'],['mobile','মোবাইল নং'],['prev','পূর্বে যে মাদ্রাসা/স্কুলে অধ্যয়ন করেছিল'],['photo','আবেদনকারীর ছবি','img']];
+let AFV={},AFCL=[];
+const afFields=()=>AF.map(x=>x[0]==='cls'&&AFCL.length?['cls',x[1],'sel:,'+AFCL.map(c=>c.data.name).join(',')]:x);
+const getAF=()=>{try{if($('#f_name'))AFV={...AFV,...collect(AF)}}catch(e){}return AFV};
+async function admFormShow(){
+ try{const v=getAF(),pages=await admFormPages(v);showSh([]);PAGES=pages;PFILE=admFN(v.name);
+  $('#pgcss')?.remove();document.head.insertAdjacentHTML('beforeend','<style id="pgcss">@media print{@page{size:A4 portrait;margin:0}}</style>');
+  $('#shw').innerHTML=`<div class="shbar noprint"><button class="primary" onclick="pdfDown()">⬇ PDF ডাউনলোড</button><button class="secondary" onclick="print()">🖨 প্রিন্ট</button><button class="secondary" onclick="shClose()">✕ বন্ধ</button></div>`+pages.map(p=>`<img class="pg pgp" src="${p.toDataURL('image/jpeg',.95)}" alt="ভর্তি ফরম">`).join('')
+ }catch(e){alert('ভর্তি ফরম তৈরি হয়নি: '+e.message)}
+}
+async function admFormDown(){try{const v=getAF();PAGES=await admFormPages(v);PFILE=admFN(v.name);pdfDown()}catch(e){alert('PDF তৈরি হয়নি: '+e.message)}}
+async function admFormPrev(){const b=$('#af_pv');if(!b)return;b.innerHTML='<div class="placeholder">ফরম তৈরি হচ্ছে…</div>';try{const pg=(await admFormPages())[0];b.innerHTML=card(`<img src="${pg.toDataURL('image/jpeg',.9)}" alt="ভর্তি ফরম" style="width:100%;height:auto;border:1px solid #ccd5c4;border-radius:8px;background:#fff">`,'আপনার ফরম')}catch(e){b.innerHTML='<div class="placeholder">ফরম তৈরি হয়নি: '+esc(e.message)+'</div>'}}
+function afNew(){AFV={};if(location.hash==='#apply')go();else location.hash='apply'}
+const afSubmit=()=>once(async()=>{
+ const m=$('#af_m'),v=getAF();
+ if(AFV.sent)return m.textContent='আপনার আবেদন আগেই জমা হয়েছে।';
+ if(!v.name)return m.textContent='ছাত্র/ছাত্রীর নাম লিখুন।';
+ if(AFCL.length&&!v.cls)return m.textContent='শ্রেণি / জামাত বেছে নিন।';
+ if(!v.mobile)return m.textContent='মোবাইল নম্বর দিন।';
+ const d={...v,phone:v.mobile,address:[v.village&&'গ্রাম: '+v.village,v.post&&'ডাকঘর: '+v.post,v.upazila&&'উপজেলা: '+v.upazila,v.district&&'জেলা: '+v.district].filter(Boolean).join(', '),src:'form',online:1,fid:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:new Date().toISOString().slice(0,10)};
+ m.textContent='জমা হচ্ছে…';
+ try{await dbSave('admission',d);AFV={...AFV,sent:1,fid:d.fid};
+  $('#view').innerHTML=hd('জাজাকাল্লাহু খাইরান','আপনার ভর্তির আবেদন জমা হয়েছে।')+card(`<p style="margin:0 0 12px">মাদরাসা কর্তৃপক্ষ আপনার দেওয়া মোবাইল নম্বরে যোগাযোগ করবেন। চাইলে পূরণ করা ফরমটি ডাউনলোড বা প্রিন্ট করে অভিভাবক ও আবেদনকারীর স্বাক্ষরসহ মাদরাসায় জমা দিতে পারেন।</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="primary" onclick="admFormDown()">⬇ পূরণ করা ফরম (PDF)</button><button class="secondary" onclick="admFormShow()">🖨 প্রিন্ট</button><button class="secondary" onclick="afNew()">➕ নতুন আবেদন</button></p>`)
+ }catch(e){m.textContent='জমা হয়নি: '+e.message}
 });
+
 const FD={info:['🏫','পরিচিতি','মাদরাসার নাম, ঠিকানা, লোগো'],year:['📅','শিক্ষাবর্ষ','বছর শুরু ও শেষ'],class:['🏷️','জামাত','শ্রেণি ও কিতাব'],student:['🎓','ছাত্রী','ভর্তি ও তথ্য'],attendance:['✅','হাজিরা','জামাত অনুযায়ী'],exam:['📝','পরীক্ষা','সময়সূচি'],examfee:['💰','পরীক্ষার ফি','ফি আদায়'],result:['📊','ফলাফল','নম্বর ও মার্কশিট'],salary:['💳','বেতন','শিক্ষক-কর্মচারী'],acct:['💼','হিসাব','আয়-ব্যয়, খাতা, রিপোর্ট'],usage:['📱','ব্যবহার','কতজন অ্যাপ ব্যবহার করছে'],notice:['📢','নোটিশ','ঘোষণা'],teacher:['👨‍🏫','শিক্ষক','শিক্ষকমণ্ডলী'],routine:['🗓️','রুটিন','ক্লাস রুটিন'],admission:['📥','ভর্তি আবেদন','অনলাইন আবেদন']};
 function fLabel(k){const t=k==='info'?'🏫 পরিচিতি':(T[k]?T[k].t:G[k]);return t||k}
 function abar(k){const b=$('#abar');if(!b)return;b.innerHTML=k==='home'?'':`<div class="fbar"><button class="secondary" onclick="admTab('home')">← সব ফিচার</button><b>${fLabel(k)}</b></div>`}
@@ -1387,5 +1483,14 @@ addEventListener('online',()=>{syncUI();if(CLOUD)PUBT.forEach(t=>bgFetch(t))});
  apply();
 })();
 </script>
+<script>(function(){try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return}catch(e){}
+var dp=null,ms='';var st=document.createElement('style');st.textContent='#instb{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:90;background:#0b5a45;color:#fff;border:2px solid #e3b95b;border-radius:999px;padding:9px 16px;font:600 14px/1.2 inherit;font-family:inherit;display:none;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:92vw;cursor:pointer}';document.head.appendChild(st);
+var b=document.createElement('button');b.id='instb';b.type='button';document.body.appendChild(b);
+function X(){try{return sessionStorage.getItem('inst_x')}catch(e){return null}}function hide(){b.style.display='none';try{sessionStorage.setItem('inst_x','1')}catch(e){}}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(X())return;b.textContent='📲 অ্যাপ ইনস্টল করুন';b.style.display='block'});
+b.onclick=function(){if(dp){dp.prompt();dp.userChoice.then(hide,hide);dp=null}else{alert(ms);hide()}};
+addEventListener('appinstalled',hide);
+try{if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream&&!X()){ms='Safari-তে নিচের শেয়ার (⬆) বোতাম চেপে "Add to Home Screen" বাছুন।';b.textContent='📲 হোম স্ক্রিনে যোগ করুন';b.style.display='block'}}catch(e){}
+})()</script>
 </body>
 </html>
