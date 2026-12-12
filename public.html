@@ -568,7 +568,7 @@ function tick(){
 setInterval(tick,1000);
 const R={
  async home(){
-  return `<div class="home-act"><button class="bigbtn" onclick="location.hash='result'"><span>রেজাল্ট দেখুন</span><span>→</span></button><p class="page-sub">সন, পরীক্ষা, জামাত ও রোল নম্বর দিয়ে ছাত্রের ফলাফল দেখুন।</p></div>`;
+  return `<div class="home-act"><button class="bigbtn" onclick="location.hash='result'"><span>রেজাল্ট দেখুন</span><span>→</span></button><p class="page-sub">সন, পরীক্ষা, জামাত ও রোল নম্বর দিয়ে ছাত্রের ফলাফল দেখুন।</p><button class="bigbtn" style="margin-top:18px" onclick="location.hash='apply'"><span>অনলাইন ভর্তি আবেদন</span><span>→</span></button><p class="page-sub">ফরম পূরণ করে ছবিসহ ভর্তির আবেদন জমা দিন।</p><button class="bigbtn" style="margin-top:18px" onclick="location.hash='notice'"><span>নোটিশ ও ঘোষণা</span><span>→</span></button><p class="page-sub">মাদরাসার সকল বিজ্ঞপ্তি, ছুটি ও জরুরি ঘোষণা।</p><button class="bigbtn" style="margin-top:18px" onclick="location.hash='about'"><span>মাদরাসা পরিচিতি</span><span>→</span></button><p class="page-sub">প্রতিষ্ঠানের ইতিহাস, লক্ষ্য, বিভাগ ও যোগাযোগ।</p></div>`;
  },
  async about(){
   const c=(l,v)=>v?`<p style="font-size:13px;margin:6px 0"><b>${l}:</b> ${esc(v)}</p>`:'';
@@ -1198,7 +1198,7 @@ function pdfDown(){const a=document.createElement('a');a.href=URL.createObjectUR
 /* অ্যাডমিন প্যানেল আলাদা পাতায় */
 let ADM=false,TAPS=0,TAPT=0,NAV=0;
 async function go(silent){
- const h=location.hash.slice(1)||'home';let pg=['home','result'].includes(h)?h:'home';
+ const h=location.hash.slice(1)||'home';let pg=['home','result','apply','notice','about'].includes(h)?h:'home';
  if(pg==='admin'&&!ADM){history.replaceState(null,'','#home');pg='home'}
  if(pg!=='admin')ADM=false;
  document.querySelectorAll('.nav,.bi').forEach(n=>n.classList.toggle('active',n.dataset.p===pg));
