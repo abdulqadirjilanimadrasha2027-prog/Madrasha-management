@@ -1,3 +1,2 @@
-/* ডাটাবেজ (Google Apps Script) যুক্ত করলে নিচের '' এর ভেতরে ঠিকানা বসান।
-   ফাঁকা থাকলে তথ্য শুধু যে ফোন বা ব্রাউজারে ঢোকানো হয় সেখানেই থাকে। */
+/* ডাটাবেজের ঠিকানা: Apps Script "Web app" URL এখানে বসান (https://script.google.com/macros/s/.../exec) */
 window.API_URL = '';
