@@ -147,11 +147,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 @media(max-width:350px){.wclock svg{width:92px;height:92px}.wc-time b{font-size:16px}.wc-dates{font-size:10.5px}}
 .welcome:has(.wclock){padding:16px 18px;min-height:0}.welcome:has(.wclock) h1{margin:4px 0 3px}.welcome:has(.wclock) p{font-size:12.5px;line-height:1.5}.welcome:has(.wclock) .date{margin-top:8px;padding:3px 11px}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
 <script>(function(){try{var d=document.documentElement,m=localStorage.getItem("look_mode")||"auto",a=localStorage.getItem("look_accent")||"ocean";d.dataset.accent=a;d.dataset.theme=(m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches))?"dark":"light"}catch(e){}})()</script>
 <style id="look-css">
 /* ===================== নতুন ডিজাইন (হালকা আকাশি ধাঁচ) ===================== */
-:root{--font-b:'Hind Siliguri','Noto Sans Bengali','Tiro Bangla','Nirmala UI','Kalpurush','Siyam Rupali',system-ui,sans-serif;--font-h:'Anek Bangla','Hind Siliguri','Noto Sans Bengali','Nirmala UI','Kalpurush',sans-serif;--green:var(--acc);--r:28px}
+:root{--font-b:'Tiro Bangla','Noto Serif Bengali','Noto Sans Bengali','Nirmala UI','Kalpurush','Siyam Rupali',serif;--font-h:'Tiro Bangla','Noto Serif Bengali','Noto Sans Bengali','Nirmala UI','Kalpurush','Siyam Rupali',serif;--green:var(--acc);--r:28px}
 :root{--h:205;--g1:#06294a;--g2:#0b5d96;--g3:#19a2e6;--acc:#0a67a8;--acc-d:#7fcaff;--gold:#f2bf4a;
  --bg:hsl(var(--h) 90% 96%);--card:#fff;--ink:hsl(var(--h) 60% 11%);--muted:hsl(var(--h) 20% 38%);--line:hsl(var(--h) 55% 87%);--soft:hsl(var(--h) 85% 94%);
  --cardg:linear-gradient(165deg,#fff 25%,hsl(var(--h) 100% 96.5%));
@@ -324,7 +324,13 @@ td,th{border-bottom-color:var(--line)}
 .lk-sw [data-a=teal] i{background:linear-gradient(135deg,#13a8b8,#0a6470)}
 .lk-sw [data-a=purple] i{background:linear-gradient(135deg,#8b5cf0,#4a2a92)}
 .lk-sw [data-a=amber] i{background:linear-gradient(135deg,#e0922c,#8a4e10)}
-.lk-sw [data-a=rose] i{background:linear-gradient(135deg,#e5568f,#9a2859)}</style>
+.lk-sw [data-a=rose] i{background:linear-gradient(135deg,#e5568f,#9a2859)}
+/* ফন্ট: সব জায়গায় টিরো বাংলা, মাদরাসার নামে গালাদা */
+:root{--font-b:'Tiro Bangla','Noto Serif Bengali','Noto Sans Bengali','Nirmala UI','Kalpurush','Siyam Rupali',serif;--font-h:'Tiro Bangla','Noto Serif Bengali','Noto Sans Bengali','Nirmala UI','Kalpurush','Siyam Rupali',serif;--font-n:'Noto Serif Bengali','Tiro Bangla',serif}
+body,button,input,select,textarea{font-family:var(--font-b)}
+.brand strong,.hero h1,.welcome h1,#splash h1,.sh-h h2,.about-card h2,.menu-profile strong{font-family:var(--font-n);font-weight:700;letter-spacing:0}
+.hero h1{font-size:32px;line-height:1.5}.welcome h1{font-size:30px}.brand strong{font-size:19px}#splash h1{font-size:28px}
+</style>
 </head>
 <body>
 <div id="splash"><div class="sp"><img alt=""><h1>আব্দুল কাদির জিলানী নুরানি ও কওমি মাদ্রাসা</h1><p>জালিয়ারপাড়, জামালপুর সদর</p></div></div>
